@@ -1,5 +1,22 @@
 -----------------------------------------------------------------------------
 
+  "Meu OPL" - custom build of Open PS2 Loader
+  Built by cleberleonheart from ps2homebrew/Open-PS2-Loader
+
+  Customizations:
+    - Branding / display name: "Meu OPL" (shown in the main menu footer)
+    - Default theme: black and red
+    - Default language: Portuguese (Brazil), embedded in the binary
+    - In-Game Screenshot (IGS), Game Save Manager (GSM), Pad Emulator and RTL support
+    - New feature: favourites list (favourites.cfg), with a filter in the main menu
+    - Friendlier defaults: cover art, widescreen, notifications, SFX, boot sound,
+      auto refresh and "remember last played game" enabled out of the box
+
+  The original project and its license are preserved below.
+  Open PS2 Loader is licensed under Academic Free License version 3.0.
+
+-----------------------------------------------------------------------------
+
   Copyright 2009, Ifcaro & jimmikaelkael
   Licenced under Academic Free License version 3.0
   Review OpenPS2Loader README & LICENSE files for further details.

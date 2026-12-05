@@ -6,7 +6,7 @@
 // Maximum external languages supported
 #define MAX_LANGUAGE_FILES 15
 
-extern char *internalEnglish[LANG_STR_COUNT];
+extern char *internalDefault[LANG_STR_COUNT];
 // getter for a localised string version
 extern char *_l(unsigned int id);
 

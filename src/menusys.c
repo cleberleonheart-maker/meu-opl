@@ -20,7 +20,8 @@
 #include <assert.h>
 
 enum MENU_IDs {
-    MENU_SETTINGS = 0,
+    MENU_FAVOURITES = 0,
+    MENU_SETTINGS,
     MENU_GFX_SETTINGS,
     MENU_AUDIO_SETTINGS,
     MENU_CONTROLLER_SETTINGS,
@@ -36,7 +37,8 @@ enum MENU_IDs {
 };
 
 enum GAME_MENU_IDs {
-    GAME_COMPAT_SETTINGS = 0,
+    GAME_FAVOURITE = 0,
+    GAME_COMPAT_SETTINGS,
     GAME_CHEAT_SETTINGS,
     GAME_GSM_SETTINGS,
     GAME_VMC_SETTINGS,
@@ -212,6 +214,7 @@ static void menuInitMainMenu(void)
         submenuDestroy(&mainMenu);
 
     // initialize the menu
+    submenuAppendItem(&mainMenu, -1, NULL, MENU_FAVOURITES, _STR_FAVOURITES);
     submenuAppendItem(&mainMenu, -1, NULL, MENU_SETTINGS, _STR_SETTINGS);
     submenuAppendItem(&mainMenu, -1, NULL, MENU_GFX_SETTINGS, _STR_GFX_SETTINGS);
     submenuAppendItem(&mainMenu, -1, NULL, MENU_AUDIO_SETTINGS, _STR_AUDIO_SETTINGS);
@@ -240,6 +243,7 @@ void menuInitGameMenu(void)
         submenuDestroy(&gameMenu);
 
     // initialize the menu
+    submenuAppendItem(&gameMenu, -1, NULL, GAME_FAVOURITE, _STR_FAVOURITE);
     submenuAppendItem(&gameMenu, -1, NULL, GAME_COMPAT_SETTINGS, _STR_COMPAT_SETTINGS);
     submenuAppendItem(&gameMenu, -1, NULL, GAME_CHEAT_SETTINGS, _STR_CHEAT_SETTINGS);
     submenuAppendItem(&gameMenu, -1, NULL, GAME_GSM_SETTINGS, _STR_GSCONFIG);
@@ -909,7 +913,13 @@ void menuHandleInputMenu()
 
         sfxPlay(SFX_CONFIRM);
 
-        if (id == MENU_SETTINGS) {
+        if (id == MENU_FAVOURITES) {
+            gFavouritesOnly = !gFavouritesOnly;
+            configSetInt(configGetByType(CONFIG_OPL), CONFIG_OPL_FAVOURITES_ONLY, gFavouritesOnly);
+            saveConfig(CONFIG_OPL, 0);
+            oplRefreshAllDeviceLists();
+            guiMsgBox(_l(gFavouritesOnly ? _STR_FAVOURITES_FILTER_ON : _STR_FAVOURITES_FILTER_OFF), 0, NULL);
+        } else if (id == MENU_SETTINGS) {
             if (menuCheckParentalLock() == 0)
                 guiShowConfig();
         } else if (id == MENU_GFX_SETTINGS) {
@@ -996,6 +1006,15 @@ void menuRenderMain(void)
         menuRenderElements(gTheme->mainElems.first);
         gTheme->itemsList = gTheme->gamesItemsList;
     }
+
+    // build branding footer
+    int screenWidth = 0, screenHeight = 0;
+    rmGetScreenExtents(&screenWidth, &screenHeight);
+
+    char branding[64];
+    snprintf(branding, sizeof(branding), "%s %s", OPL_DISPLAY_NAME, OPL_VERSION);
+
+    fntRenderString(gTheme->fonts[0], screenWidth - 10, screenHeight - 10, ALIGN_RIGHT, 0, 0, branding, gTheme->uiTextColor);
 }
 
 void menuHandleInputMain()
@@ -1172,7 +1191,18 @@ void menuHandleInputGameMenu()
 
         sfxPlay(SFX_CONFIRM);
 
-        if (menuID == GAME_COMPAT_SETTINGS) {
+        if (menuID == GAME_FAVOURITE) {
+            item_list_t *support = selected_item->item->userdata;
+            if (support && support->itemGetStartup) {
+                char *startup = support->itemGetStartup(support, selected_item->item->current->item.id);
+                if (startup) {
+                    if (favToggle(startup))
+                        guiMsgBox(_l(_STR_FAVOURITE_ADDED), 0, NULL);
+                    else
+                        guiMsgBox(_l(_STR_FAVOURITE_REMOVED), 0, NULL);
+                }
+            }
+        } else if (menuID == GAME_COMPAT_SETTINGS) {
             guiGameShowCompatConfig(selected_item->item->current->item.id, selected_item->item->userdata, itemConfig);
         } else if (menuID == GAME_CHEAT_SETTINGS) {
             guiGameShowCheatConfig();

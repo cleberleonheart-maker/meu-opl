@@ -1,6 +1,64 @@
-# Open PS2 Loader
+# Meu OPL
 
-![logo](https://github.com/ps2homebrew/Open-PS2-Loader/blob/master/gfx/logo.png)
+![logo](gfx/logo.png)
+
+Build customizada do **Open PS2 Loader** (ps2homebrew/Open-PS2-Loader) feita por `cleberleonheart`.
+
+| Item | Configuração |
+| --- | --- |
+| Nome exibido | `Meu OPL` (rodapé do menu + tela "Sobre") |
+| Tema | Preto e vermelho (cores, logo e background próprios) |
+| Idioma padrão | Português (Brasil), embutido no binário |
+| Recursos extras | IGS (screenshot em jogo), GSM (save/load de saves em rede), PADEMU, RTL |
+| Novidade | Sistema de **Favoritos** (menu principal + menu do jogo) |
+| Versão base | `v1.2.0 Beta` (upstream `master`) |
+
+### Recursos adicionados nesta build
+
+**Favoritos** (novo)
+
+- No menu do jogo (`Triangle` em um jogo) existe a opção **Favorito**, que marca/desmarca o jogo.
+- No menu principal, a opção **Favoritos** alterna o filtro "mostrar somente favoritos".
+- A lista fica salva em `favourites.cfg`, na mesma pasta do `conf_opl.cfg` (MC, USB ou HDD).
+- A preferência do filtro também é guardada na configuração (`favourites_only`).
+
+**Defaults mais amigáveis**
+
+| Configuração | Padrão |
+| --- | --- |
+| Capas de jogos (cover art) | ligado |
+| Widescreen | ligado |
+| Notificações (tooltips) | ligado |
+| Efeitos sonoros (SFX) | ligado |
+| Som de boot | ligado |
+| Atualização automática da lista | ligado |
+| Lembrar último jogo jogado | ligado |
+
+**Outros ajustes**
+
+- Build com suporte a RTL (idiomas da direita para a esquerda).
+- Strings novas traduzidas via `lng_overrides/Portuguese_BR.yml` (sistema de overrides do `lang_compiler.py`).
+- `ps2env.sh` configura o ambiente de build (toolchain ps2dev).
+
+### Como compilar
+
+```bash
+# com o toolchain ps2dev instalado (PS2SDK/GSKIT exportados)
+. ./ps2env.sh
+make clean release IGS=1 PADEMU=1 RTL=1
+```
+
+O binário gerado é `OPNPS2LD.ELF` (copiar para `mc0:/OPL/` ou para a raiz do USB/SD).
+
+### Instalação
+
+1. Copie `OPNPS2LD.ELF` para a pasta `OPL/` no pendrive/SD ou no memory card (`mc0:/OPL/`).
+2. Crie a estrutura de pastas `CD/`, `DVD/`, `VMC/`, `CFG/`, `ART/`, `THM/`, `LNG/`, `CHT/`, `APPS/`.
+3. Coloque as traduções em `LNG/` (já incluída `lang_Portuguese_BR.lng` no pacote).
+
+---
+
+## Open PS2 Loader (upstream)
 
 Copyright 2013, Ifcaro & jimmikaelkael  
 Licensed under Academic Free License version 3.0  

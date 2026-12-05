@@ -1,0 +1,11 @@
+comments: |-
+  Traduções locais do "Meu OPL" (strings que não existem no upstream).
+  These entries are applied on top of the upstream Portuguese_BR translation.
+
+translations:
+  FAVOURITES: Favoritos
+  FAVOURITE: Favorito
+  FAVOURITE_ADDED: Jogo adicionado aos favoritos
+  FAVOURITE_REMOVED: Jogo removido dos favoritos
+  FAVOURITES_FILTER_ON: Mostrando apenas os favoritos
+  FAVOURITES_FILTER_OFF: Mostrando todos os jogos

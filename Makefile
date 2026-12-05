@@ -42,6 +42,20 @@ DTL_T10000 ?= 0
 #Nor stripping neither compressing binary ELF after compiling.
 NOT_PACKED ?= 0
 
+# Suffix appended to the version string of this custom build.
+LOCALVERSION ?= meuopl
+
+# Language used as the built-in default of the UI (see lng_src/).
+DEFAULT_LANGUAGE ?= Portuguese_BR
+
+# Packer used to compress the final ELF. It must be called with an absolute path,
+# otherwise it fails to locate its stub files.
+ifeq ($(PS2DEV),)
+  PS2_PACKER ?= ps2-packer
+else
+  PS2_PACKER ?= $(PS2DEV)/bin/ps2-packer
+endif
+
 # ======== END OF CONFIGURABLE SECTION. DO NOT MODIFY VARIABLES AFTER THIS POINT!! ========
 DEBUG ?= 0
 EESIO_DEBUG ?= 0
@@ -71,7 +85,7 @@ ifneq ($(GIT_TAG),latest)
 endif
 endif
 
-FRONTEND_OBJS = pad.o xparam.o fntsys.o renderman.o menusys.o OSDHistory.o system.o lang.o lang_internal.o config.o hdd.o dialogs.o \
+FRONTEND_OBJS = pad.o xparam.o fntsys.o renderman.o menusys.o OSDHistory.o system.o lang.o lang_internal.o config.o hdd.o dialogs.o favourites.o \
 		dia.o ioman.o texcache.o themes.o supportbase.o bdmsupport.o ethsupport.o hddsupport.o zso.o lz4.o \
 		appsupport.o gui.o guigame.o vmc_groups.o textures.o opl.o atlas.o nbns.o httpclient.o gsm.o cheatman.o cheatconfig.o sound.o ps2cnf.o
 
@@ -377,7 +391,7 @@ $(EE_BIN_STRIPPED): $(EE_BIN)
 
 $(EE_BIN_PACKED): $(EE_BIN_STRIPPED)
 	echo "Compressing..."
-	ps2-packer $< $@ > /dev/null
+	$(PS2_PACKER) $< $@ > /dev/null
 
 $(EE_VPKD).ELF: $(EE_BIN_PACKED)
 	cp -f $< $@
@@ -782,6 +796,8 @@ TRANSLATIONS_YML = $(TRANSLATIONS:%=$(LNG_SRC_DIR)%.yml)
 ENGLISH_TEMPLATE_YML = $(LNG_SRC_DIR)English.yml
 ENGLISH_LNG = $(LNG_SRC_DIR)lang_English.lng
 BASE_LANGUAGE = $(LNG_TMPL_DIR)_base.yml
+LANG_OVERRIDES_DIR = lng_overrides/
+DEFAULT_LANGUAGE_OVERRIDE = $(LANG_OVERRIDES_DIR)$(DEFAULT_LANGUAGE).yml
 INTERNAL_LANGUAGE_C = src/lang_internal.c
 INTERNAL_LANGUAGE_H = include/lang_autogen.h
 LANG_COMPILER = lang_compiler.py
@@ -800,6 +816,10 @@ download_cfla:
 $(TRANSLATIONS_LNG): $(LNG_DIR)lang_%.lng: $(LNG_SRC_DIR)%.yml $(BASE_LANGUAGE) $(LANG_COMPILER)
 	python3 $(LANG_COMPILER) --make_lng --base $(BASE_LANGUAGE) --translation $< $@
 
+# The default language also gets the local overrides applied.
+$(LNG_DIR)lang_$(DEFAULT_LANGUAGE).lng: $(LNG_SRC_DIR)$(DEFAULT_LANGUAGE).yml $(BASE_LANGUAGE) $(LANG_COMPILER) $(DEFAULT_LANGUAGE_OVERRIDE)
+	python3 $(LANG_COMPILER) --make_lng --base $(BASE_LANGUAGE) --translation $< --override $(DEFAULT_LANGUAGE_OVERRIDE) $@
+
 $(TRANSLATIONS_YML): %.yml: $(BASE_LANGUAGE) $(LANG_COMPILER)
 	python3 $(LANG_COMPILER) --update_translation_yml --base $(BASE_LANGUAGE) --translation $@
 
@@ -809,8 +829,8 @@ $(ENGLISH_TEMPLATE_YML): $(BASE_LANGUAGE) $(LANG_COMPILER)
 $(ENGLISH_LNG): $(ENGLISH_TEMPLATE_YML) $(BASE_LANGUAGE) $(LANG_COMPILER)
 	python3 $(LANG_COMPILER) --make_lng --base $(BASE_LANGUAGE) --translation $< $@
 
-$(INTERNAL_LANGUAGE_C): $(BASE_LANGUAGE) $(LANG_COMPILER)
-	python3 $(LANG_COMPILER) --make_source --base $< $@
+$(INTERNAL_LANGUAGE_C): $(BASE_LANGUAGE) $(LANG_COMPILER) $(LNG_SRC_DIR)$(DEFAULT_LANGUAGE).yml $(DEFAULT_LANGUAGE_OVERRIDE)
+	python3 $(LANG_COMPILER) --make_source --base $< --translation $(LNG_SRC_DIR)$(DEFAULT_LANGUAGE).yml --override $(DEFAULT_LANGUAGE_OVERRIDE) $@
 
 $(INTERNAL_LANGUAGE_H): $(BASE_LANGUAGE) $(LANG_COMPILER)
 	python3 $(LANG_COMPILER) --make_header --base $< $@

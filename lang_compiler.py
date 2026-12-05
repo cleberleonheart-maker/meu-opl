@@ -64,14 +64,17 @@ def make_header(base_obj: Dict[str, Any], output_file: TextIOWrapper) -> None:
     output_file.write(CURLY_BRACE_END)
 
 
-def make_source(base_obj: Dict[str, Any], output_file: TextIOWrapper) -> None:
+def make_source(base_obj: Dict[str, Any], output_file: TextIOWrapper, translation_obj: Dict[str, Any] = None) -> None:
     if base_obj['string_array_specifiers']:
         base_obj['string_array_specifiers'] += ' '
 
     output_file.write(STRINGS_START.format(**base_obj).lstrip())
     for string_def in base_obj['gui_strings']:
         string = string_def['string']
-        # We use JSON to quote the string because JSON strings are equivalent to C strings
+        if translation_obj is not None:
+            translation = translation_obj['translations'].get(string_def['label'])
+            if isinstance(translation, str):
+                string = translation
         output_file.write(f'{TAB}{json.dumps(string)},\n')
 
     output_file.write(CURLY_BRACE_END)
@@ -106,6 +109,16 @@ def update_translation_yml(base_obj: Dict[str, Any], translation_obj: Dict[str, 
             ]
 
     yaml.dump(translation_obj, output_file, **YAML_DUMP_ARGS)
+
+
+def merge_overrides(translation_obj: Dict[str, Any], override_obj: Dict[str, Any]) -> Dict[str, Any]:
+    if override_obj is None:
+        return translation_obj
+
+    for label, translation in override_obj.get('translations', {}).items():
+        translation_obj['translations'][label] = translation
+
+    return translation_obj
 
 
 def make_lng(
@@ -145,6 +158,7 @@ if __name__ == '__main__':
 
     parser.add_argument('--base', type=argparse.FileType('r', encoding='utf-8'), required=True, metavar="BASE_YML")
     parser.add_argument('--translation', type=argparse.FileType('r+', encoding='utf-8'), metavar="LANG_YML")
+    parser.add_argument('--override', type=argparse.FileType('r', encoding='utf-8'), metavar="OVERRIDE_YML")
     parser.add_argument('output_file', nargs='?', type=argparse.FileType('w', encoding='utf-8'), default=sys.stdout)
 
     args = parser.parse_args()
@@ -158,11 +172,15 @@ if __name__ == '__main__':
 
             raise KeyError(f"Translation YML is required when --{option} option is selected")
 
+    override_obj = yaml.safe_load(args.override) if args.override is not None else None
+
     base_obj = yaml.safe_load(args.base)
     if args.make_header:
         make_header(base_obj, args.output_file)
     elif args.make_source:
-        make_source(base_obj, args.output_file)
+        translation_obj = yaml.safe_load(args.translation) if args.translation is not None else None
+        translation_obj = merge_overrides(translation_obj, override_obj)
+        make_source(base_obj, args.output_file, translation_obj)
     elif args.make_template_yml:
         make_template_yml(base_obj, args.output_file)
     elif args.update_translation_yml:
@@ -172,4 +190,5 @@ if __name__ == '__main__':
         args.translation.truncate()
     elif args.make_lng:
         translation_obj = yaml.safe_load(args.translation)
+        translation_obj = merge_overrides(translation_obj, override_obj)
         make_lng(base_obj, translation_obj, args.output_file, args.translation.name)

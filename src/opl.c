@@ -141,6 +141,7 @@ int gEnableMX4SIO;
 int gEnableBdmHDD;
 int gAutosort;
 int gAutoRefresh;
+int gFavouritesOnly;
 int gEnableNotifications;
 int gEnableArt;
 int gWideScreen;
@@ -672,6 +673,12 @@ static void updateMenuFromGameList(opl_io_module_t *mdl)
 
         for (i = 0; i < count; ++i) {
 
+            if (gFavouritesOnly) {
+                char *startup = mdl->support->itemGetStartup(mdl->support, i);
+                if (!startup || !favIsFavourite(startup))
+                    continue;
+            }
+
             gup = guiOpCreate(GUI_OP_APPEND_MENU);
 
             gup->menu.menu = &mdl->menuItem;
@@ -714,6 +721,14 @@ void menuDeferredUpdate(void *data)
         // If other modes have been updated, then the apps list should be updated too.
         if (mod->support->mode != APP_MODE)
             shouldAppsUpdate = 1;
+    }
+}
+
+void oplRefreshAllDeviceLists(void)
+{
+    for (int i = 0; i < MODE_COUNT; i++) {
+        if (list_support[i].support && list_support[i].support->enabled)
+            ioPutRequest(IO_MENU_UPDATE_DEFFERED, &list_support[i].support->mode);
     }
 }
 
@@ -943,6 +958,7 @@ static void _loadConfig()
             configGetStrCopy(configOPL, CONFIG_OPL_EXIT_PATH, gExitPath, sizeof(gExitPath));
             configGetInt(configOPL, CONFIG_OPL_AUTO_SORT, &gAutosort);
             configGetInt(configOPL, CONFIG_OPL_AUTO_REFRESH, &gAutoRefresh);
+            configGetInt(configOPL, CONFIG_OPL_FAVOURITES_ONLY, &gFavouritesOnly);
             configGetInt(configOPL, CONFIG_OPL_DEFAULT_DEVICE, &gDefaultDevice);
             configGetInt(configOPL, CONFIG_OPL_ENABLE_WRITE, &gEnableWrite);
             configGetInt(configOPL, CONFIG_OPL_HDD_SPINDOWN, &gHDDSpindown);
@@ -1108,8 +1124,9 @@ static void _saveConfig()
         configSetInt(configOPL, CONFIG_OPL_PS2LOGO, gPS2Logo);
         configSetInt(configOPL, CONFIG_OPL_HDD_GAME_LIST_CACHE, gHDDGameListCache);
         configSetStr(configOPL, CONFIG_OPL_EXIT_PATH, gExitPath);
-        configSetInt(configOPL, CONFIG_OPL_AUTO_SORT, gAutosort);
-        configSetInt(configOPL, CONFIG_OPL_AUTO_REFRESH, gAutoRefresh);
+         configSetInt(configOPL, CONFIG_OPL_AUTO_SORT, gAutosort);
+         configSetInt(configOPL, CONFIG_OPL_AUTO_REFRESH, gAutoRefresh);
+         configSetInt(configOPL, CONFIG_OPL_FAVOURITES_ONLY, gFavouritesOnly);
         configSetInt(configOPL, CONFIG_OPL_DEFAULT_DEVICE, gDefaultDevice);
         configSetInt(configOPL, CONFIG_OPL_ENABLE_WRITE, gEnableWrite);
         configSetInt(configOPL, CONFIG_OPL_HDD_SPINDOWN, gHDDSpindown);
@@ -1242,6 +1259,9 @@ int saveConfig(int types, int showUI)
     lscret = 0;
 
     guiHandleDeferedIO(&lscstatus, _l(_STR_SAVING_SETTINGS), IO_CUSTOM_SIMPLEACTION, &_saveConfig);
+
+    // the config might have been moved to another device, so reload the favourites list
+    favInit();
 
     if (showUI) {
         if (lscret) {
@@ -1663,6 +1683,7 @@ void deinit(int exception, int modeSelected)
     ioEnd();
     guiEnd();
     menuEnd();
+    favEnd();
     lngEnd();
     thmEnd();
     rmEnd();
@@ -1671,21 +1692,21 @@ void deinit(int exception, int modeSelected)
 
 void setDefaultColors(void)
 {
-    gDefaultBgColor[0] = 0x28;
-    gDefaultBgColor[1] = 0xC5;
-    gDefaultBgColor[2] = 0xF9;
+    gDefaultBgColor[0] = 0x40;
+    gDefaultBgColor[1] = 0x00;
+    gDefaultBgColor[2] = 0x00;
 
-    gDefaultTextColor[0] = 0xFF;
-    gDefaultTextColor[1] = 0xFF;
-    gDefaultTextColor[2] = 0xFF;
+    gDefaultTextColor[0] = 0xF0;
+    gDefaultTextColor[1] = 0xF0;
+    gDefaultTextColor[2] = 0xF0;
 
-    gDefaultSelTextColor[0] = 0x00;
-    gDefaultSelTextColor[1] = 0xAE;
-    gDefaultSelTextColor[2] = 0xFF;
+    gDefaultSelTextColor[0] = 0xFF;
+    gDefaultSelTextColor[1] = 0x20;
+    gDefaultSelTextColor[2] = 0x20;
 
-    gDefaultUITextColor[0] = 0x58;
-    gDefaultUITextColor[1] = 0x68;
-    gDefaultUITextColor[2] = 0xB4;
+    gDefaultUITextColor[0] = 0xC0;
+    gDefaultUITextColor[1] = 0x40;
+    gDefaultUITextColor[2] = 0x40;
 }
 
 static void setDefaults(void)
@@ -1738,21 +1759,22 @@ static void setDefaults(void)
     gExitPath[0] = '\0';
     gDefaultDevice = APP_MODE;
     gAutosort = 1;
-    gAutoRefresh = 0;
+    gAutoRefresh = 1;
+    gFavouritesOnly = 0;
     gEnableDebug = 0;
     gPS2Logo = 0;
     gHDDGameListCache = 0;
     gEnableWrite = 0;
-    gRememberLastPlayed = 0;
+    gRememberLastPlayed = 1;
     gAutoStartLastPlayed = 9;
     gSelectButton = KEY_CIRCLE; // Default to Japan.
     gBDMPrefix[0] = '\0';
     gETHPrefix[0] = '\0';
-    gEnableNotifications = 0;
-    gEnableArt = 0;
-    gWideScreen = 0;
-    gEnableSFX = 0;
-    gEnableBootSND = 0;
+    gEnableNotifications = 1;
+    gEnableArt = 1;
+    gWideScreen = 1;
+    gEnableSFX = 1;
+    gEnableBootSND = 1;
     gEnableBGM = 0;
     gSFXVolume = 80;
     gBootSndVolume = 80;
@@ -1824,6 +1846,9 @@ static void init(void)
         LOG("--- SKIPPING OPL CONFIG LOADING\n");
         applyConfig(-1, -1, 0);
     }
+
+    // load the favourites list from the folder where the config was found
+    favInit();
 
 
     // queue deffered init of sound effects, which will take place after the preceding initialization steps within the queue are complete.

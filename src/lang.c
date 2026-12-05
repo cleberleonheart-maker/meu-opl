@@ -7,7 +7,7 @@
 #include "include/sound.h"
 
 static int guiLangID = 0;
-static char **lang_strs = internalEnglish;
+static char **lang_strs = internalDefault;
 static int nValidEntries = LANG_STR_COUNT;
 
 static int nLanguages = 0;
@@ -73,8 +73,8 @@ static int lngLoadFromFile(char *path, char *name)
         int newEntries = strId;
         // if necessary complete lang with default internal
         while (strId < LANG_STR_COUNT) {
-            LOG("LANG Default entry added: %s\n", internalEnglish[strId]);
-            newL[strId] = internalEnglish[strId];
+            LOG("LANG Default entry added: %s\n", internalDefault[strId]);
+            newL[strId] = internalDefault[strId];
             strId++;
         }
         lang_strs = newL;
@@ -140,7 +140,7 @@ static void lngRebuildLangNames(void)
     guiLangNames = (char **)malloc((nLanguages + 2) * sizeof(char **));
 
     // add default internal (english)
-    guiLangNames[0] = internalEnglish[0];
+    guiLangNames[0] = internalDefault[0];
 
     int i = 0;
     for (; i < nLanguages; i++) {
@@ -203,9 +203,9 @@ int lngSetGuiValue(int langID)
                     return 1;
                 }
             }
-            lang_strs = internalEnglish;
+            lang_strs = internalDefault;
             guiLangID = 0;
-            // lang switched back to internalEnglish, reload default font
+            // lang switched back to internalDefault, reload default font
             fntLoadDefault(NULL);
             thmSetGuiValue(thmGetGuiValue(), 1);
             bgmUnMute();

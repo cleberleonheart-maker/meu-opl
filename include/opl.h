@@ -40,12 +40,16 @@
 #include "include/hddsupport.h"
 #include "include/supportbase.h"
 #include "include/bdmsupport.h"
+#include "include/favourites.h"
 
 // Last Played Auto Start
 #include <time.h>
 
 // Master password for disabling the parental lock.
 #define OPL_PARENTAL_LOCK_MASTER_PASS "989765"
+
+// Display name of this custom build.
+#define OPL_DISPLAY_NAME "Meu OPL"
 
 // IO type IDs
 #define IO_CUSTOM_SIMPLEACTION    1 // handler for parameter-less actions
@@ -75,6 +79,7 @@ int loadConfig(int types);
 int saveConfig(int types, int showUI);
 void applyConfig(int themeID, int langID, int skipDeviceRefresh);
 void menuDeferredUpdate(void *data);
+void oplRefreshAllDeviceLists(void);
 void moduleUpdateMenu(int mode, int themeChanged, int langChanged);
 void handleLwnbdSrv();
 void deinit(int exception, int modeSelected);
@@ -129,6 +134,7 @@ extern int gEnableBdmHDD;
 
 extern int gAutosort;
 extern int gAutoRefresh;
+extern int gFavouritesOnly;
 extern int gEnableNotifications;
 extern int gEnableArt;
 extern int gWideScreen;

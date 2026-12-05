@@ -36,7 +36,7 @@ comments_for_template_labels:
   LOCALE: Put here the English name of your language (will be displayed in the OPL Settings menu), in standard latin characters.
 enum_name: _STR_IDS
 enum_label_prefix: _STR_
-string_array_name: internalEnglish
+string_array_name: internalDefault
 string_count_label: LANG_STR_COUNT
 string_array_specifiers: ''
 gui_strings:
@@ -703,3 +703,21 @@ gui_strings:
 - comment: Warning shown when saving a per-game parental lock while no parental lock password is set.
   label: PARENLOCK_GAME_NO_PASSWORD
   string: Set a parental lock password, or this game will not be locked.
+- comment: Main menu entry that toggles the favourites filter.
+  label: FAVOURITES
+  string: Favourites
+- comment: Game menu entry that marks a game as a favourite.
+  label: FAVOURITE
+  string: Favourite
+- comment: Notification shown when a game is added to the favourites list.
+  label: FAVOURITE_ADDED
+  string: Game added to favourites
+- comment: Notification shown when a game is removed from the favourites list.
+  label: FAVOURITE_REMOVED
+  string: Game removed from favourites
+- comment: Notification shown when the favourites filter is enabled.
+  label: FAVOURITES_FILTER_ON
+  string: Showing favourites only
+- comment: Notification shown when the favourites filter is disabled.
+  label: FAVOURITES_FILTER_OFF
+  string: Showing all games
