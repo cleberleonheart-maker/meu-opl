@@ -1124,9 +1124,9 @@ static void _saveConfig()
         configSetInt(configOPL, CONFIG_OPL_PS2LOGO, gPS2Logo);
         configSetInt(configOPL, CONFIG_OPL_HDD_GAME_LIST_CACHE, gHDDGameListCache);
         configSetStr(configOPL, CONFIG_OPL_EXIT_PATH, gExitPath);
-         configSetInt(configOPL, CONFIG_OPL_AUTO_SORT, gAutosort);
-         configSetInt(configOPL, CONFIG_OPL_AUTO_REFRESH, gAutoRefresh);
-         configSetInt(configOPL, CONFIG_OPL_FAVOURITES_ONLY, gFavouritesOnly);
+        configSetInt(configOPL, CONFIG_OPL_AUTO_SORT, gAutosort);
+        configSetInt(configOPL, CONFIG_OPL_AUTO_REFRESH, gAutoRefresh);
+        configSetInt(configOPL, CONFIG_OPL_FAVOURITES_ONLY, gFavouritesOnly);
         configSetInt(configOPL, CONFIG_OPL_DEFAULT_DEVICE, gDefaultDevice);
         configSetInt(configOPL, CONFIG_OPL_ENABLE_WRITE, gEnableWrite);
         configSetInt(configOPL, CONFIG_OPL_HDD_SPINDOWN, gHDDSpindown);

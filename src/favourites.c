@@ -12,7 +12,7 @@
 #include "include/config.h"
 
 #define FAV_MAX_ENTRIES 1024
-#define FAV_PATH_LEN 256
+#define FAV_PATH_LEN    256
 
 static char *favEntries[FAV_MAX_ENTRIES];
 static int favEntryCount = 0;
