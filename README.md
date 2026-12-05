@@ -39,7 +39,7 @@ Build customizada do **Open PS2 Loader** (ps2homebrew/Open-PS2-Loader) feita por
 - Build com suporte a RTL (idiomas da direita para a esquerda).
 - Strings novas traduzidas via `lng_overrides/Portuguese_BR.yml` (sistema de overrides do `lang_compiler.py`).
 - `ps2env.sh` configura o ambiente de build (toolchain ps2dev).
-- `package.sh` gera os pacotes instaláveis (`package/MeuOPL-USB.zip` e `package/MeuOPL-MC.zip`).
+- `package.sh` gera os pacotes instaláveis (`package/MeuOPL-USB.zip` e `package/MeuOPL-MC.zip`), já com o tema, as traduções e a coleção de patches de widescreen (538 arquivos `.cht`, baixada automaticamente na primeira execução).
 - Tema extra `themes/thm_MeuOPL/` (mesmo visual preto e vermelho, com imagem de fundo e logo próprios) — copie a pasta para `THM/` do USB/MC e selecione em **Ajustes → Temas**.
 
 ### Como compilar

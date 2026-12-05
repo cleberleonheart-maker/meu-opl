@@ -11,6 +11,11 @@
  Para usar: selecione o jogo, pressione TRIANGLE (menu do jogo) e entre
  em "Configurações de Cheats". Ative o "Motor de Cheats PS2RD".
 
+ OBS: o OPL identifica o jogo pelo ID interno (ex.: SLUS_008.53) e não
+ pelo nome do arquivo. Por isso os patches de widescreen que já vêm
+ neste pacote (arquivos tipo "SLUS_971.08.cht") são encontrados
+ automaticamente ao iniciar o jogo correspondente.
+
 --------------------------------------------------------------------------
  FORMATO DO ARQUIVO .cht
 --------------------------------------------------------------------------
@@ -42,8 +47,14 @@
  "Widescreen"). Para os JOGOS em si, é preciso usar patches de widescreen,
  que são arquivos .cht especiais com os endereços de resolução do jogo.
 
- Cole o patch na pasta CHT com o nome do jogo e ative-o no menu de cheats
- daquele jogo (o patch costuma se chamar "Widescreen" ou "16:9").
+ Este pacote já vem com a coleção de patches de widescreen do
+ madmodder123/OpenPS2Loader_Widescreen_Cheats (538 arquivos .cht).
+
+ Para ativar o patch de um jogo:
+ 1. Inicie o jogo uma vez (para o OPL criar a configuração do jogo);
+ 2. TRIANGLE > "Configurações de Cheats";
+ 3. Ative o "Motor de Cheats PS2RD" e o modo "Seleção de Cheats";
+ 4. Escolha o cheat "Widescreen" (ou "16:9") e salve.
 
  Coleções de patches conhecidas:
  - OPL-CL (sx.sytes.net/oplcl) - lista de compatibilidade e patches
