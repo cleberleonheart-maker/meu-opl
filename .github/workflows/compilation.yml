@@ -33,19 +33,7 @@ jobs:
       run: sh ./make_changelog.sh
 
     - name: Pack installable bundles
-      run: |
-        mkdir -p package/usb package/memory-card
-        cp OPNPS2LD.ELF package/usb/
-        cp OPNPS2LD.ELF package/memory-card/
-        for d in CD DVD VMC CFG ART THM LNG CHT APPS; do
-          mkdir -p "package/usb/$d" "package/memory-card/$d"
-        done
-        cp lng/*.lng package/usb/LNG/
-        cp lng/*.lng package/memory-card/LNG/
-        cp CREDITS README.md package/usb/
-        cp CREDITS README.md package/memory-card/
-        cd package/usb && zip -r ../MeuOPL-USB.zip . -x ".*"
-        cd ../memory-card && zip -r ../MeuOPL-MC.zip . -x ".*"
+      run: ./package.sh
 
     - name: Upload ELF artifact
       uses: actions/upload-artifact@v4
