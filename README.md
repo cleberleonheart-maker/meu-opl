@@ -44,12 +44,29 @@ Build customizada do **Open PS2 Loader** (ps2homebrew/Open-PS2-Loader) feita por
 
 ### Como compilar
 
+**Linux (toolchain ps2dev instalado)**
+
 ```bash
-# com o toolchain ps2dev instalado (PS2SDK/GSKIT exportados)
 . ./ps2env.sh
 make clean release IGS=1 PADEMU=1 RTL=1
 ./package.sh
 ```
+
+**Windows / macOS / Linux com Docker** (não precisa instalar o toolchain)
+
+```bash
+docker run --rm -v "$PWD:/src" -w /src ghcr.io/ps2homebrew/ps2homebrew:main \
+    sh -c "make clean release IGS=1 PADEMU=1 RTL=1 && ./package.sh"
+```
+
+> O container já traz o ps2sdk, o ps2toolchain e o gsKit. O `package.sh` usa
+> `zip`, então em Windows use o Git Bash ou copie os arquivos manualmente.
+
+**GitHub Actions**
+
+O workflow `CI-compile` compila e publica os artefatos a cada push em
+`master`; ao criar uma tag `v*` a release é montada automaticamente com o
+ELF, os pacotes instaláveis e o pacote de traduções.
 
 O binário gerado é `OPNPS2LD.ELF` (copiar para `mc0:/OPL/` ou para a raiz do USB/SD).
 
@@ -58,6 +75,7 @@ O binário gerado é `OPNPS2LD.ELF` (copiar para `mc0:/OPL/` ou para a raiz do U
 1. Copie `OPNPS2LD.ELF` para a pasta `OPL/` no pendrive/SD ou no memory card (`mc0:/OPL/`).
 2. Crie a estrutura de pastas `CD/`, `DVD/`, `VMC/`, `CFG/`, `ART/`, `THM/`, `LNG/`, `CHT/`, `APPS/`.
 3. Coloque as traduções em `LNG/` (já incluída `lang_Portuguese_BR.lng` no pacote).
+4. Cheats e patches de widescreen vão em `CHT/` — veja `CHT/README.txt` no pacote.
 
 ---
 

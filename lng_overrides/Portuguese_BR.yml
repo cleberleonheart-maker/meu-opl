@@ -1,8 +1,39 @@
 comments: |-
-  Traduções locais do "Meu OPL" (strings que não existem no upstream).
+  Traduções locais do "Meu OPL" (strings que não existiam no upstream ou que
+  ainda estavam sem tradução).
   These entries are applied on top of the upstream Portuguese_BR translation.
 
 translations:
+  # Strings do motor de cheats / widescreen
+  ENABLECHEAT: Motor de Cheats PS2RD
+  CHEAT_SELECTION: Seleção de Cheats
+  MENU: Menu
+  MANUAL: Manual
+  ENTER: Enter
+  IP_ADDRESS_TYPE_DHCP: DHCP
+  ADDR_TYPE_IP: IP
+  ADDR_TYPE_NETBIOS: NetBIOS
+  VMC_SLOT1: Slot VMC 1
+  VMC_SLOT2: Slot VMC 2
+  OVERSCAN: Overscan
+  DS34USB_MODE: DualShock 3/4 USB
+  GLOBAL_SETTINGS: Global
+  PADMACRO_ENABLE: Macros do Controle
+  HINT_OSD_SETTINGS_LNG: Forçar uma configuração de idioma personalizada
+  OSD_SETTINGS_TVASPECT: Tamanho da Tela
+  FULL_SCREEN: Tela Cheia
+  OSD_SETTINGS_VMODE: Modo de Vídeo
+  SYSTEM_DEFAULT: Padrão do Sistema
+  HIGH: Alto
+  LOW: Baixo
+  XSENSITIVITY: Sensibilidade do Eixo X Analógico
+  YSENSITIVITY: Sensibilidade do Eixo Y Analógico
+  FILE_COUNT: 'Arquivos encontrados: %i'
+  HDD_HINT: Apenas um HDD é permitido; ativá-lo bloqueia APA ou GPT.
+  PARENLOCK_GAME: Bloqueio Parental
+  PARENLOCK_GAME_HINT: Exige a senha do bloqueio parental para iniciar este jogo.
+  PARENLOCK_GAME_NO_PASSWORD: Defina uma senha de bloqueio parental, ou este jogo não ficará bloqueado.
+  # Sistema de favoritos
   FAVOURITES: Favoritos
   FAVOURITE: Favorito
   FAVOURITE_ADDED: Jogo adicionado aos favoritos

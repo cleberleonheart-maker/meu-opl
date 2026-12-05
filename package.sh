@@ -25,6 +25,7 @@ for target in usb memory-card; do
     cp "$ROOT/OPNPS2LD.ELF" "$PACKAGE/$target/"
     cp "$ROOT"/lng/*.lng "$PACKAGE/$target/LNG/"
     cp -r "$ROOT"/themes/thm_* "$PACKAGE/$target/THM/"
+    cp "$ROOT/cht/README.txt" "$PACKAGE/$target/CHT/"
     cp "$ROOT/CREDITS" "$ROOT/README.md" "$PACKAGE/$target/"
 done
 
