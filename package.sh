@@ -28,24 +28,32 @@ if [ "$SKIP_WIDESCREEN_CHEATS" != "1" ]; then
 fi
 
 for target in usb memory-card; do
-    mkdir -p "$PACKAGE/$target/CD" \
-             "$PACKAGE/$target/DVD" \
-             "$PACKAGE/$target/VMC" \
-             "$PACKAGE/$target/CFG" \
-             "$PACKAGE/$target/ART" \
-             "$PACKAGE/$target/THM" \
-             "$PACKAGE/$target/LNG" \
-             "$PACKAGE/$target/CHT" \
-             "$PACKAGE/$target/APPS"
+    # On the memory card the loader lives inside the OPL folder (mc0:/OPL/),
+    # while on USB/SD it goes directly in the device root.
+    if [ "$target" = "memory-card" ]; then
+        BASE="$PACKAGE/$target/OPL"
+    else
+        BASE="$PACKAGE/$target"
+    fi
 
-    cp "$ROOT/OPNPS2LD.ELF" "$PACKAGE/$target/"
-    cp "$ROOT"/lng/*.lng "$PACKAGE/$target/LNG/"
-    cp -r "$ROOT"/themes/thm_* "$PACKAGE/$target/THM/"
-    cp "$ROOT/cht/README.txt" "$PACKAGE/$target/CHT/"
-    cp "$ROOT/CREDITS" "$ROOT/README.md" "$PACKAGE/$target/"
+    mkdir -p "$BASE/CD" \
+             "$BASE/DVD" \
+             "$BASE/VMC" \
+             "$BASE/CFG" \
+             "$BASE/ART" \
+             "$BASE/THM" \
+             "$BASE/LNG" \
+             "$BASE/CHT" \
+             "$BASE/APPS"
+
+    cp "$ROOT/OPNPS2LD.ELF" "$BASE/"
+    cp "$ROOT"/lng/*.lng "$BASE/LNG/"
+    cp -r "$ROOT"/themes/thm_* "$BASE/THM/"
+    cp "$ROOT/cht/README.txt" "$BASE/CHT/"
+    cp "$ROOT/CREDITS" "$ROOT/README.md" "$BASE/"
 
     if [ "$SKIP_WIDESCREEN_CHEATS" != "1" ] && [ -d "$WIDESCREEN_CHEATS_DIR" ]; then
-        cp "$WIDESCREEN_CHEATS_DIR"/*.cht "$PACKAGE/$target/CHT/"
+        cp "$WIDESCREEN_CHEATS_DIR"/*.cht "$BASE/CHT/"
     fi
 done
 
